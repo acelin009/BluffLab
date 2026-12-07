@@ -1,135 +1,488 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BluffLab · Heads-up Hold’em</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b19"><title>BluffLab · Texas Hold’em</title>
+<!-- Embedded DejaVu subsets
+Copyright: Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. 
+ Bitstream Vera is a trademark of Bitstream, Inc.
+ DejaVu changes are in public domain.
+License: bitstream-vera
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of the fonts accompanying this license ("Fonts") and associated
+ documentation files (the "Font Software"), to reproduce and distribute the
+ Font Software, including without limitation the rights to use, copy, merge,
+ publish, distribute, and/or sell copies of the Font Software, and to permit
+ persons to whom the Font Software is furnished to do so, subject to the
+ following conditions:
+ .
+ The above copyright and trademark notices and this permission notice shall
+ be included in all copies of one or more of the Font Software typefaces.
+ .
+ The Font Software may be modified, altered, or added to, and in particular
+ the designs of glyphs or characters in the Fonts may be modified and
+ additional glyphs or characters may be added to the Fonts, only if the fonts
+ are renamed to names not containing either the words "Bitstream" or the word
+ "Vera".
+ .
+ This License becomes null and void to the extent applicable to Fonts or Font
+ Software that has been modified and is distributed under the "Bitstream
+ Vera" names.
+ .
+ The Font Software may be sold as part of a larger software package but no
+ copy of one or more of the Font Software typefaces may be sold by itself.
+ .
+ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT,
+ TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL BITSTREAM OR THE GNOME
+ FOUNDATION BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING
+ ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES,
+ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF
+ THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE
+ FONT SOFTWARE.
+ .
+ Except as contained in this notice, the names of Gnome, the Gnome
+ Foundation, and Bitstream Inc., shall not be used in advertising or
+ otherwise to promote the sale, use or other dealings in this Font Software
+ without prior written authorization from the Gnome Foundation or Bitstream
+ Inc., respectively. For further information, contact: fonts at gnome dot
+ org.
+-->
 <style>
-:root{color-scheme:light;--ink:#1c2924;--dim:#52625a;--felt:#17473d;--paper:#f5f2eb;--line:#d6dbd4;--red:#a33e3e}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "DM Sans",system-ui,sans-serif}
-main{max-width:1020px;margin:auto;padding:24px clamp(14px,4vw,42px) 48px}header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #bac4b8;padding-bottom:10px;margin-bottom:19px}
-h1,h2,p{margin:0}h1{font:normal clamp(32px,5vw,48px)/1.1 "Baskervville",Georgia,serif}header p,.muted{font-size:14px;color:var(--dim)}
-.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(230px,.8fr);gap:20px;align-items:start}
-.felt{background:radial-gradient(ellipse at 50% 48%,#245e50,var(--felt) 73%);color:#fff;border-radius:18px;padding:18px clamp(14px,3.5vw,32px) 23px;box-shadow:0 4px 12px #173e3012}
-.meta,.seat,.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.meta{font-size:13px;color:#d1e4dc;border-bottom:1px solid #ffffff35;padding-bottom:9px}.seat{margin:13px 0 7px}
-.cards{display:flex;gap:6px;min-width:0}.card{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.02;background:#fffcf5;color:#1e2925;border-radius:5px;border:1px solid #dce0d8;width:clamp(36px,7vw,52px);height:clamp(53px,10vw,72px);font:700 clamp(21px,3.7vw,29px)/1 Georgia,serif}
-.card small{font-size:.68em}.card.red{color:var(--red)}.card.back{background:repeating-linear-gradient(45deg,#364e69,#364e69 3px,#4a6680 3px,#4a6680 5px);border:3px solid #d6dedb}
-.card.empty{background:transparent;border:1px dashed #ffffff68}.middle{margin:16px 0;padding:14px 0;border-block:1px solid #ffffff30}.middle .bar{margin-bottom:9px}.pot{font-weight:700}
-.controls,aside,details{background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:15px}.controls{margin-top:12px}h2{font-size:17px;margin-bottom:8px}
-button,input{font:inherit}button{cursor:pointer;border-radius:7px;border:1px solid #aebbb0;background:#fffdf8;color:var(--ink);padding:8px 14px}button:hover{background:#e8efe9}
-button.primary{background:#215342;color:#fff;border-color:#215342}button:disabled{opacity:.55;cursor:wait}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #c78933;outline-offset:2px}
-button+button{margin-left:6px}.wager{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px}.wager input{width:6em;padding:6px;border:1px solid #aebbb0;border-radius:6px}
-aside ol{list-style:none;margin:0;padding:0;max-height:310px;overflow:auto}aside li{font-size:14px;padding:4px 0}aside .street{color:var(--dim);font-size:12px;font-weight:700;margin-top:8px;text-transform:uppercase}details{margin-top:12px}summary{cursor:pointer;font-weight:650}.review-row{margin-top:10px;border-top:1px solid var(--line);padding-top:9px}#error{color:#942d2d}.help{margin-top:12px}.help p{margin-top:8px}
-@media(max-width:720px){.layout{grid-template-columns:1fr}main{padding-top:15px}.meta{font-size:12px}aside ol{max-height:190px}}
+@font-face{font-family:"Table Serif";src:url(data:font/woff;base64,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) format("woff");font-display:swap}@font-face{font-family:"Table Symbols";src:url(data:font/woff;base64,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) format("woff");font-display:swap}
+
+:root{color-scheme:dark;--bg:#101817;--panel:#18211f;--line:#33403b;--ink:#f3efe3;--muted:#a7b3a8;--gold:#edc983;--mint:#9be2bc;--serif:"Baskervville","Table Serif",Georgia,serif;--sans:"DM Sans","Segoe UI",system-ui,sans-serif;--card-w:clamp(42px,5.35vw,68px);--card-h:calc(var(--card-w)*1.40)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 35% 0,#20312b 0,transparent 52%),var(--bg);color:var(--ink);font:15px/1.45 var(--sans);min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+button{color:inherit}button:disabled{cursor:default}button:not(:disabled):active{transform:translateY(1px)}
+header{border-bottom:1px solid #879c8528;background:#111b19d9}.wrap{max-width:1340px;margin:0 auto;padding:0 clamp(14px,3.4vw,52px)}
+header .wrap,.brand,.tools,.table-head,.steps,.seat,.pot,.tray-head,.option-row,.amount,.history-title,.tabs{display:flex;align-items:center}
+header .wrap{height:72px;justify-content:space-between;gap:12px}.brand{gap:12px}.logo{width:36px;height:39px;display:grid;place-items:center;color:var(--gold);border:1px solid #c99c59;border-radius:10px 3px 10px 3px;box-shadow:inset 0 0 0 3px #17251e,inset 0 0 0 4px #b798543e;font:27px var(--serif)}
+.wordmark{margin:0;font:500 clamp(25px,3vw,34px)/1 var(--serif);letter-spacing:-.065em}.brand small{margin-left:8px;border-left:1px solid #536354;padding-left:18px;color:#bec9bb;font-size:13px}
+.tools{gap:8px}.tool,.tab,.preset{border:1px solid var(--line);border-radius:7px;background:transparent;padding:7px 12px;font-size:13px}.tool:hover,.preset:hover,.tab:hover{background:#334239}.tool[aria-pressed="true"]{color:var(--gold)}
+main.wrap{padding-top:22px;padding-bottom:38px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(228px,27%);gap:18px;align-items:start}.left{min-width:0}
+.tablebox,.tray,.side{border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 7px 18px #0002}.tablebox{overflow:hidden}
+.table-head{min-height:52px;justify-content:space-between;gap:8px;padding:8px 17px;border-bottom:1px solid #82918029}.hand-num{font-weight:700;font-variant-numeric:tabular-nums}.blinds{font-size:13px;color:var(--muted)}
+.steps{gap:10px}.step{display:flex;align-items:center;gap:4px;font-size:11px;color:#9daaa1}.step:before{content:"";width:5px;height:5px;border:1px solid #748575;border-radius:50%}.step.now{color:var(--gold)}.step.now:before{background:var(--gold);border-color:var(--gold)}.step.past:before{background:#8da99a}
+#stage{position:relative;isolation:isolate;height:clamp(394px,48vh,480px);overflow:hidden;--card-w:clamp(43px,4.6vw,62px);background:radial-gradient(ellipse at 50% 42%,#34423a 0,#18201d 68%,#111915 100%)}
+.rail{position:absolute;inset:32px 3.5% 32px;border-radius:45% / 50%;padding:10px;background:linear-gradient(#69584b 0,#302b25 6%,#282721 45%,#473b32 89%,#241f19);border:1px solid #816e50;box-shadow:0 8px 0 #1b1a15,0 13px 13px #080d0cbe,inset 0 2px 2px #f3d9a342,inset 0 -2px 3px #120f0c}
+.rail:before{content:"";position:absolute;inset:4px;border:1px dashed #9c8d6c6e;border-radius:inherit}
+.felt{width:100%;height:100%;position:relative;border-radius:inherit;border:1px solid #152a22;overflow:hidden;background:radial-gradient(ellipse at 50% 36%,#34755b 0%,#1f5945 46%,#164434 80%,#0d3127 100%);box-shadow:inset 0 0 0 2px #b49b6245,inset 0 2px 17px #051c16}
+.felt:before,.felt:after{content:"";position:absolute;inset:0;pointer-events:none}.felt:before{opacity:.29;background:repeating-linear-gradient(18deg,#d5e6b218 0 1px,transparent 1px 3px),repeating-linear-gradient(103deg,#031b1144 0 1px,transparent 1px 3px)}
+.felt:after{inset:8% 4.5%;border:1px solid #d3cd9d4b;border-radius:48% / 50%}
+.seat{position:absolute;left:50%;transform:translateX(-50%);justify-content:center;gap:9px;padding:6px 11px 6px 6px;background:linear-gradient(125deg,#28342d,#1a2420);border:1px solid #626b57;border-radius:24px;box-shadow:0 4px 9px #09140e9c;white-space:nowrap;z-index:4}
+#seat1{top:8px}#seat0{bottom:8px}.seat.turn{border-color:#b7d9af;box-shadow:0 0 0 2px #7eab7429,0 4px 9px #09140e9c}.seat.winner{border-color:var(--gold);box-shadow:0 0 16px #e9c77859}
+.avatar{display:grid;place-items:center;border-radius:50%;width:30px;height:30px;font:19px var(--serif);background:#4d573e;color:#f5deb0;border:1px solid #897a55}.seat.you .avatar{background:#315147;color:#b4ecc9;border-color:#5d8b70}.seat-name{font-weight:700;font-size:13px}.stack{padding-left:8px;border-left:1px solid #76876e55;font-size:13px;color:#d2dacc;font-variant-numeric:tabular-nums}.dealer{background:#e4cc96;color:#29291f;font-size:10px;font-weight:800;width:16px;height:16px;border-radius:50%;display:grid;place-items:center}
+.pocket{position:absolute;display:flex;left:50%;transform:translateX(-50%);gap:0;z-index:3}
+#hole1{top:57px;--card-w:clamp(34px,3.7vw,47px)}#hole0{bottom:52px;--card-w:clamp(47px,5.4vw,67px)}
+.pocket .slot{margin:0 -2px}.pocket .slot:first-child{transform:rotate(-7deg);transform-origin:50% 92%}.pocket .slot:last-child{transform:rotate(7deg);transform-origin:50% 92%}
+.board-zone{position:absolute;top:47%;left:50%;transform:translate(-50%,-29%);z-index:2;display:grid;justify-items:center;gap:6px}.board{display:flex;gap:5px}
+.pot{justify-content:center;gap:7px;color:#fff0c7;font-weight:700;font-size:14px;border-radius:22px;border:1px solid #c4bd8e52;background:#153c30;padding:3px 12px;font-variant-numeric:tabular-nums}
+.pot-label{font-size:11px;color:#cfd6bb;text-transform:uppercase;letter-spacing:.08em}.chip-icon,.moving-chip{display:inline-block;width:16px;height:16px;border-radius:50%;background:repeating-conic-gradient(#ffe6a0 0deg 28deg,#a26434 28deg 57deg);border:1px solid #7c542e;box-shadow:0 2px 0 #85582e;position:relative}
+.chip-icon:after,.moving-chip:after{content:"";position:absolute;inset:3px;border:1px solid #845831;border-radius:50%;background:#d8a35d}
+.slot{width:var(--card-w);height:calc(var(--card-w)*1.40);position:relative;perspective:700px;flex:none}.slot.empty{border-radius:6px;border:1px solid #c8dcc038;box-shadow:inset 0 2px 8px #122b222e;background:#0c332033}.slot.empty:before{content:"◇";position:absolute;inset:0;display:grid;place-items:center;color:#bbd2b343;font-size:18px}
+.card{width:100%;height:100%;position:relative;border-radius:6px;filter:drop-shadow(0 2px 2px #09180e88)}.face,.back{position:absolute;inset:0;border-radius:6px;overflow:hidden}
+.face{background:linear-gradient(133deg,#fffdf5,#f3eedf);color:#202c27;border:1px solid #fffbec;box-shadow:inset 0 0 0 1px #8a7e6026}.face.red{color:#ad3d3a}.face .corner{position:absolute;left:6%;top:4%;display:grid;justify-items:center;line-height:.89;font:700 calc(var(--card-w)*.30)/.88 var(--serif)}
+.corner small{font-size:.72em}.corner.bot{top:auto;left:auto;bottom:4%;right:6%;transform:rotate(180deg)}.suit-field{position:absolute;left:21%;right:21%;top:16%;bottom:16%}.pip{position:absolute;transform:translate(-50%,-50%);font:calc(var(--card-w)*.26)/1 var(--serif)}.pip.down{transform:translate(-50%,-50%) rotate(180deg)}
+.portrait{position:absolute;inset:21% 24%;display:grid;align-content:center;justify-items:center;border-block:1px solid currentColor;color:#917442;font:calc(var(--card-w)*.39)/.85 var(--serif)}.portrait small{font-size:.57em;margin-top:3px}.red .portrait{color:#a34e40}
+.back{border:3px solid #ddd1ac;background:repeating-linear-gradient(50deg,transparent 0 4px,#dac49d55 4px 5px,transparent 5px 9px),repeating-linear-gradient(-50deg,#303b46 0 4px,#7d807464 4px 5px,#303b46 5px 9px);box-shadow:inset 0 0 0 2px #33404a}
+.back:after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56%;aspect-ratio:1;border:1px solid #d9c191;border-radius:50%;display:grid;place-items:center;background:#35424b;color:#efdcac;font:calc(var(--card-w)*.33) var(--serif)}
+.slot.winning .card{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px;filter:drop-shadow(0 0 5px #ffd59575)}.pocket.mucked{opacity:.43}.pocket.mucked .slot:first-child{transform:rotate(-2deg) translateX(4px)}.pocket.mucked .slot:last-child{transform:rotate(2deg) translateX(-4px)}
+#shoe{position:absolute;left:18%;top:35%;width:31px;height:41px;transform:rotate(-14deg);z-index:1;--card-w:31px;box-shadow:2px 2px 0 #b2ae97,3px 4px 0 #3c4c45,5px 6px 0 #b2ae97,6px 8px 0 #27352c;border-radius:5px}.effects{position:absolute;inset:0;pointer-events:none;z-index:9}.moving-chip{position:absolute;width:18px;height:18px}
+.tray{margin-top:12px;padding:15px 17px}.tray-head{justify-content:space-between;gap:8px;margin-bottom:10px}.tray-head h2,.side h2{font:500 21px/1.15 var(--serif);letter-spacing:-.02em;margin:0}.tray-head small{color:var(--muted);font-size:12px}.buttons{display:flex;gap:7px;align-items:stretch;flex-wrap:wrap}
+.move{min-height:40px;padding:7px 18px;border-radius:8px;border:1px solid #657065;background:#2b3530;font-weight:650}.move:hover{filter:brightness(1.12)}.move.passive{background:#a6d7b8;color:#102b21;border-color:#b8e2c7}.move.aggressive{background:#dec08a;color:#2a2316;border-color:#ebce99}.move:disabled{opacity:.48}.bet-edit{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.option-row,.amount{gap:7px;flex-wrap:wrap}.amount{font-size:12px;color:var(--muted);margin-right:3px}.amount input{width:66px;font-size:14px;background:#101916;color:#f6edda;border:1px solid #667364;border-radius:5px;padding:4px 6px;font-variant-numeric:tabular-nums}
+.preset{padding:4px 9px;font-size:12px;background:#202d26}.preset.selected{border-color:#a68c60;color:var(--gold)}.preset:disabled{opacity:.5}#error{color:#f5af9a;margin:4px 0 0;font-size:13px}#best{font-size:13px;color:var(--muted);margin:3px 0 9px}
+.side{overflow:hidden}.history-title{padding:18px 15px 10px;justify-content:space-between;gap:8px}.tabs{padding:0 13px;gap:10px;border-bottom:1px solid var(--line)}.tab{border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--muted);padding:9px 4px}.tab[aria-pressed="true"]{color:var(--gold);border-color:var(--gold)}.tab:disabled{opacity:.52}.feed,.reviews{padding:13px 15px;min-height:130px;max-height:460px;overflow:auto;scrollbar-color:#495b4d transparent}
+.feed ol{list-style:none;margin:0;padding:0}.phase{display:flex;align-items:center;gap:7px;color:#c2af8c;font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin:13px 0 5px}.phase:first-child{margin-top:0}.phase:after{content:"";height:1px;background:var(--line);flex:1}.event{display:flex;align-items:baseline;gap:7px;font-size:13px;padding:5px 0}.event b{font-weight:650;white-space:nowrap}.event .what{color:#bdc9bf}.dot{width:6px;height:6px;border-radius:50%;background:var(--mint);flex:none}.dot.ai{background:var(--gold)}.dot.shared{background:#a7b8bd}
+.reviews p{margin:5px 0}.review-entry{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:13px}.review-entry small{display:block;color:var(--muted);margin:4px 0}.prob{display:flex;justify-content:space-between;gap:6px;margin-top:3px;color:#dfe3d4}
+dialog{max-width:min(410px,92vw);border:1px solid #6b755e;border-radius:14px;padding:22px;color:var(--ink);background:#1d2922;box-shadow:0 20px 75px #000b}dialog::backdrop{background:#080e0dd9}dialog h2{font:27px var(--serif);margin:0}dialog p{color:#cbd3c7}dialog button{margin-top:6px}
 [hidden]{display:none!important}
-</style></head><body><main>
-<header><h1>BluffLab</h1><p>Heads-up Texas Hold’em</p></header>
-<div class="layout"><div>
-<section class="felt" aria-label="Poker table">
-<div class="meta"><span id="hand">Dealing…</span><span>Blinds 1 / 2</span></div>
-<div class="seat"><b id="ai-label">Opponent</b><span id="ai-stack"></span></div><div class="cards" id="ai-cards"></div>
-<div class="middle"><div class="bar"><span id="street"></span><span class="pot" id="pot"></span></div><div class="cards" id="board" aria-label="Community cards"></div></div>
-<div class="seat"><b id="you-label">You</b><span id="your-stack"></span></div><div class="cards" id="human-cards"></div>
-</section>
-<section class="controls"><h2 id="status" aria-live="polite">Opening table…</h2><div id="actions"></div><p id="error" role="alert"></p></section>
-<details id="review" hidden><summary>Review the AI’s decisions</summary><div id="review-body"></div></details>
-</div><div><aside><h2>Hand history</h2><ol id="history"></ol></aside>
-<details class="help"><summary>How to play</summary><p>Each player gets two private cards. The shared board grows from three cards on the flop to four on the turn and five on the river. At showdown, the best five-card hand wins. Equal hands split the pot.</p><p>The button posts the small blind and acts first before the flop. A raise amount is the total you want to put in on this street. Stacks carry over until one player runs out of chips.</p></details>
-</div></div></main>
+@media(min-width:1300px){#stage{height:480px}}
+@media(max-width:820px){.layout{grid-template-columns:minmax(0,1fr) 218px;gap:12px}.wrap{padding-inline:12px}.step{font-size:10px}.steps{gap:6px}.table-head{padding-inline:11px}.rail{inset-inline:2%}#shoe{left:12%}}
+@media(max-width:700px){header .wrap{height:56px}.brand{gap:8px}.brand small{padding-left:10px;margin-left:0;font-size:11px}.tools{gap:4px}.tool{font-size:12px;padding:5px 7px}main.wrap{padding-top:10px}.layout{grid-template-columns:1fr}.table-head{min-height:36px}.steps{gap:7px}.blinds{font-size:11px}.hand-num{font-size:13px}#stage{height:360px;--card-w:clamp(42px,9vw,52px)}.rail{inset:34px 2% 34px;padding:8px}#hole1{top:52px;--card-w:35px}#hole0{bottom:49px;--card-w:49px}.board-zone{top:45%}#shoe{left:12%;top:31%;width:24px;height:33px;--card-w:24px}.tray{margin-top:8px;padding:12px}.feed,.reviews{max-height:220px}.history-title{padding-top:13px}}
+@media(max-width:390px){.wrap{padding-inline:7px}.brand small{display:none}.steps{gap:4px}.step:before{display:none}.seat{padding:4px 9px 4px 4px}.board{gap:4px}.move{padding-inline:13px}.amount{margin-right:0}}
+
+.logo,.avatar,.back:after,.pip,.portrait,.corner small{font-family:"Table Symbols",serif}
+.pip{font-style:normal;font-size:calc(var(--card-w)*.226);line-height:1}
+.portrait small{font-family:"Table Symbols",serif}
+.bank{position:absolute;display:flex;align-items:flex-end;gap:1px;height:27px;pointer-events:none;z-index:2}
+.ai-bank{top:22%;left:calc(50% + 61px)}.your-bank{bottom:18%;right:calc(50% + 73px)}
+.pile{width:20px;position:relative;display:flex;flex-direction:column-reverse;align-items:center;filter:drop-shadow(1px 3px 2px #0b211a99)}
+.disc{position:relative;display:block;width:23px;height:11px;margin-top:-7px;border-radius:50%;background:repeating-conic-gradient(var(--edge) 0deg 24deg,var(--base) 24deg 58deg);border:1px solid var(--shade);border-bottom-width:3px;box-shadow:inset 0 1px 0 #fff4}
+.disc:after{content:"";position:absolute;inset:1px 4px;background:var(--base);border:1px solid var(--edge);border-radius:50%}
+.forest{--base:#347760;--edge:#cbd6b8;--shade:#1a4336}.brick{--base:#a7584a;--edge:#efd1a2;--shade:#6b3028}.sand{--base:#d2bc84;--edge:#f7edd0;--shade:#927951}
+@media(max-width:500px){.pile{width:13px}.disc{width:16px;height:9px;margin-top:-6px}.ai-bank{left:calc(50% + 54px)}.your-bank{right:calc(50% + 58px)}}
+</style></head><body>
+<header><div class="wrap"><div class="brand"><span class="logo" aria-hidden="true"></span><h1 class="wordmark">BluffLab</h1><small>Texas Hold’em</small></div><div class="tools"><button class="tool" id="motion" aria-pressed="true">Motion on</button><button class="tool" id="rules">Rules</button></div></div></header>
+<main class="wrap"><div class="layout"><div class="left">
+<section class="tablebox" aria-label="Poker table"><div class="table-head"><b class="hand-num" id="hand">Hand —</b><div class="steps" id="steps" aria-label="Betting round"></div><span class="blinds">Blinds 1 / 2</span></div>
+<div id="stage"><div class="rail"><div class="felt"></div></div><div id="shoe" aria-hidden="true"><div class="back"></div></div>
+<div class="seat" id="seat1"><span class="avatar" aria-hidden="true"></span><span class="seat-name">BluffLab AI</span><b class="dealer" id="dealer1" title="Dealer button" hidden>D</b><span class="stack" id="stack1"></span></div>
+<div class="pocket" id="hole1" aria-label="AI cards"></div>
+<div class="board-zone"><div class="pot" id="pot"><i class="chip-icon" aria-hidden="true"></i><span class="pot-label" id="pot-label">Pot</span><b id="pot-num">0</b></div><div class="board" id="board" aria-label="Community cards"></div></div>
+<div class="pocket" id="hole0" aria-label="Your cards"></div>
+<div class="seat you" id="seat0"><span class="avatar" aria-hidden="true"></span><span class="seat-name">You</span><b class="dealer" id="dealer0" title="Dealer button" hidden>D</b><span class="stack" id="stack0"></span></div>
+<div class="bank ai-bank" id="bank1" aria-hidden="true"></div><div class="bank your-bank" id="bank0" aria-hidden="true"></div>
+<div class="effects" id="effects" aria-hidden="true"></div></div></section>
+<section class="tray"><div class="tray-head"><h2 id="status" aria-live="polite">Opening table…</h2><small id="hint"></small></div><div id="best" hidden></div><div id="controls"></div><p id="error" role="alert"></p></section>
+</div><aside class="side"><div class="history-title"><h2>Hand activity</h2></div><div class="tabs"><button class="tab" id="log-tab" aria-pressed="true">History</button><button class="tab" id="review-tab" aria-pressed="false" disabled title="Available after the hand">AI review</button></div>
+<div class="feed" id="feed"><ol id="log"></ol></div><div class="reviews" id="reviews" hidden></div></aside></div></main>
+<dialog id="rules-dialog"><h2>Heads-up Hold’em</h2><p>You and the AI each receive two private cards. After the opening round, the flop adds three shared cards, the turn adds one, and the river adds one.</p><p>The best five-card hand wins. Equal hands split the pot. The dealer posts the small blind and acts first before the flop. Bet and raise amounts are your total for the current street.</p><p>After each hand, open AI review to see the cards and action probabilities behind each decision.</p><button class="move" id="close-rules">Back to table</button></dialog>
 <script>
-const get = id => document.getElementById(id);
-let table, busy = false;
-function elem(tag, text, cls) {
-  const node = document.createElement(tag);
-  if (text !== undefined) node.textContent = text;
-  if (cls) node.className = cls;
-  return node;
+"use strict";
+const $ = id => document.getElementById(id);
+const streets = ["Preflop","Flop","Turn","River"];
+let table = null, locked = true, betInput, raiseButton;
+const running = new Set(), timers = new Set();
+const systemMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let preference = null;
+try { preference = localStorage.getItem("blufflab-motion"); } catch {}
+const motionEnabled = () => preference === null ? !systemMotion.matches : preference === "on";
+const moving = () => motionEnabled() && !document.hidden;
+function refreshMotion() {
+  $("motion").textContent = "Motion " + (motionEnabled() ? "on" : "off");
+  $("motion").setAttribute("aria-pressed",String(motionEnabled()));
+  if (!moving()) {
+    for (const a of running) a.cancel();
+    for (const finish of [...timers]) finish();
+  }
 }
-function cards(id, values, count, covered = false) {
-  const root = get(id); root.replaceChildren();
-  for (let i = 0; i < count; i++) {
-    const face = values[i], card = elem('span', undefined, 'card');
-    if (face) {
-      card.append(elem('span', face[0] === 'T' ? '10' : face[0]), elem('small', face[1]));
-      if ('♥♦'.includes(face[1])) card.classList.add('red');
-      card.setAttribute('aria-label', face);
-    } else {
-      card.classList.add(covered ? 'back' : 'empty');
-      card.setAttribute('aria-label', covered ? 'Hidden card' : 'Not dealt');
+$("motion").onclick = () => {
+  preference = motionEnabled() ? "off" : "on";
+  try { localStorage.setItem("blufflab-motion",preference); } catch {}
+  refreshMotion();
+};
+document.addEventListener("visibilitychange",refreshMotion);
+systemMotion.addEventListener?.("change",refreshMotion);
+refreshMotion();
+$("rules").onclick = () => $("rules-dialog").showModal();
+$("close-rules").onclick = () => $("rules-dialog").close();
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+function delay(ms) {
+  if (!moving()) return Promise.resolve();
+  return new Promise(resolve => {
+    const finish = () => { clearTimeout(timer); timers.delete(finish); resolve(); };
+    const timer = setTimeout(finish,ms); timers.add(finish);
+  });
+}
+async function animate(node, keys, duration, easing = "cubic-bezier(.19,.74,.27,1)") {
+  if (!moving() || !node.animate) return;
+  const a = node.animate(keys,{duration,easing});
+  running.add(a);
+  try { await a.finished; } catch {} finally {running.delete(a); a.cancel();}
+}
+function setStatus(text,hint = "") {
+  $("status").textContent = text; $("hint").textContent = hint;
+}
+function steps(street) {
+  for (const [i,n] of Array.from($("steps").children).entries()) {
+    n.classList.toggle("now",i === streets.indexOf(street));
+    n.classList.toggle("past",i < streets.indexOf(street));
+  }
+}
+for (const s of streets) $("steps").append(el("span","step",s));
+const pips = {
+  2:[[50,19],[50,81]], 3:[[50,15],[50,50],[50,85]],
+  4:[[22,20],[78,20],[22,80],[78,80]], 5:[[22,20],[78,20],[50,50],[22,80],[78,80]],
+  6:[[22,15],[78,15],[22,50],[78,50],[22,85],[78,85]],
+  7:[[22,15],[78,15],[50,32],[22,50],[78,50],[22,85],[78,85]],
+  8:[[22,15],[78,15],[50,32],[22,50],[78,50],[50,68],[22,85],[78,85]],
+  9:[[22,11],[78,11],[22,36],[78,36],[50,50],[22,64],[78,64],[22,89],[78,89]],
+  T:[[22,10],[78,10],[50,23],[22,37],[78,37],[22,63],[78,63],[50,77],[22,90],[78,90]]
+};
+const glyph = character => String.fromCharCode(0xe000 + "♠♥♦♣♞♛♚".indexOf(character));
+function setCard(slot, value) {
+  slot.dataset.value = value || "";
+  slot.classList.toggle("empty",!value);
+  slot.replaceChildren();
+  slot.setAttribute("role","img");
+  slot.setAttribute("aria-label",value === "back" ? "Hidden card" : value || "Undealt card");
+  if (!value) return;
+  const card = el("div","card"); slot.append(card);
+  if (value === "back") { card.append(el("div","back")); return; }
+  const [rank,suit] = value;
+  const face = el("div","face" + ("♥♦".includes(suit) ? " red" : ""));
+  for (const cls of ["corner","corner bot"]) {
+    const c = el("span",cls,rank === "T" ? "10" : rank); c.append(el("small","",glyph(suit))); face.append(c);
+  }
+  if (pips[rank]) {
+    const field = el("span","suit-field");
+    for (const [x,y] of pips[rank]) {
+      const p = el("i","pip" + (y > 50 ? " down" : ""),glyph(suit));
+      p.style.left = x + "%"; p.style.top = y + "%"; field.append(p);
     }
-    root.append(card);
+    face.append(field);
+  } else {
+    const portrait = el("span","portrait",glyph(({J:"♞",Q:"♛",K:"♚",A:suit})[rank]));
+    if (rank !== "A") portrait.append(el("small","",glyph(suit)));
+    face.append(portrait);
+  }
+  card.append(face);
+}
+function slotAt(id, index) { return $(id).children[index]; }
+for (const [id,count] of [["board",5],["hole0",2],["hole1",2]]) {
+  for (let i=0;i<count;i++) {const n = el("div","slot"); $(id).append(n);setCard(n,null);}
+}
+function center(node) {
+  const b = node.getBoundingClientRect(); return {x:b.left+b.width/2,y:b.top+b.height/2};
+}
+async function dealCard(slot) {
+  setCard(slot,"back");
+  const card = slot.firstChild, start = center($("shoe")), end = center(slot);
+  await animate(card, [
+    {transform:"translate("+(start.x-end.x)+"px,"+(start.y-end.y)+"px) rotate(-18deg) scale(.52)",opacity:.5},
+    {transform:"translate(0,0) rotate(0) scale(1)",opacity:1}
+  ],250);
+}
+async function flipCard(slot, face) {
+  if (slot.dataset.value === face) return;
+  if (slot.firstChild) await animate(slot.firstChild,[{transform:"rotateY(0)"},{transform:"rotateY(90deg)"}],95,"ease-in");
+  setCard(slot,face);
+  await animate(slot.firstChild,[{transform:"rotateY(-90deg)"},{transform:"rotateY(0)"}],135,"ease-out");
+}
+async function flyChips(from, to) {
+  if (!moving()) return;
+  const a = center(from), b = center(to), stage = $("effects").getBoundingClientRect();
+  await Promise.all([0,1,2].map(async i => {
+    await delay(i * 30);
+    if (!moving()) return;
+    const chip = el("i","moving-chip"); $("effects").append(chip);
+    const shift = (i-1)*5;
+    chip.style.left = (a.x-stage.left-9+shift)+"px"; chip.style.top = (a.y-stage.top-9)+"px";
+    const x = b.x-a.x, y = b.y-a.y;
+    await animate(chip,[
+      {transform:"translate(0,0) scale(.8)",opacity:0},
+      {offset:.18,opacity:1},
+      {offset:.57,transform:"translate("+x*.57+"px,"+(y*.57-13)+"px) scale(1.0)"},
+      {transform:"translate("+x+"px,"+y+"px) scale(.75)",opacity:.1}
+    ],290);
+    chip.remove();
+  }));
+}
+// Turn the existing public hand history into display frames. Betting rules stay in Python.
+function timeline(s) {
+  let round = "", wager = [0,0], paid = [0,0], board = [];
+  const list = s.events.map(([street,seat,text]) => {
+    if (street !== round) {round = street;wager = [0,0];}
+    const amount = Number((text.match(/\d+/)||[0])[0]);
+    let delta = 0, kind;
+    if (seat === null) {kind = "board";board = board.concat(text.split(" "));}
+    else if (text.startsWith("posts") || text.startsWith("calls")) {kind="chips";delta=amount;}
+    else if (text.startsWith("bets") || text.startsWith("raises")) {kind="chips";delta=amount-wager[seat];}
+    else if (text.startsWith("gets")) {kind="refund";delta=-amount;}
+    else kind = text.startsWith("fold") ? "fold" : "check";
+    if (seat !== null) {wager[seat]+=delta;paid[seat]+=delta;}
+    return {street,seat,text,kind,paid:paid.slice(),board:board.slice(),pot:paid[0]+paid[1]};
+  });
+  const start = s.stacks.map((v,i) => v+paid[i]-(s.done && s.winners.includes(i) ? s.pot/s.winners.length : 0));
+  return {list,start};
+}
+function stack(p,n) {
+  $("stack"+p).textContent=n+" chips";
+  const bank=$("bank"+p);
+  if(bank.dataset.amount===String(n))return;
+  bank.dataset.amount=n;bank.replaceChildren();
+  let remaining=n;
+  for(const [unit,color] of [[25,"forest"],[5,"brick"],[1,"sand"]]) {
+    const count=Math.floor(remaining/unit);remaining%=unit;
+    if(!count)continue;
+    const pile=el("span","pile "+color);
+    for(let i=0;i<Math.min(count,5);i++)pile.append(el("i","disc"));
+    bank.append(pile);
   }
 }
-function action(parent, label, fn, primary = false) {
-  const b = elem('button', label, primary ? 'primary' : '');
-  b.onclick = fn; parent.append(b);
+function tab(review) {
+  $("feed").hidden = review; $("reviews").hidden = !review;
+  $("log-tab").setAttribute("aria-pressed",String(!review)); $("review-tab").setAttribute("aria-pressed",String(review));
 }
-async function move(actionName, target) {
-  if (busy) return;
-  busy = true;
-  for (const b of get('actions').querySelectorAll('button')) b.disabled = true;
-  try {
-    const res = await fetch('/action', {method:'POST',headers:{'Content-Type':'application/json','X-Table':'TABLE_TOKEN'},
-      body:JSON.stringify({action:actionName,target,version:table.version})});
-    const data = await res.json();
-    if (!res.ok) { render(data.state); get('error').textContent = data.error; }
-    else render(data);
-  } catch (e) { get('error').textContent = 'Connection lost. Refresh this page to reconnect.'; }
-  finally { busy = false; }
+$("log-tab").onclick = () => tab(false); $("review-tab").onclick = () => {if (!$("review-tab").disabled) tab(true);};
+function addLog(f) {
+  const log=$("log");
+  if (log.dataset.street !== f.street) {log.append(el("li","phase",f.street));log.dataset.street=f.street;}
+  const row=el("li","event");
+  row.append(el("i","dot " + (f.seat === null ? "shared" : f.seat === 1 ? "ai" : "")),
+    el("b","",f.seat === 0 ? "You" : f.seat === 1 ? "AI" : "Board"), el("span","what",f.text));
+  log.append(row);$("feed").scrollTop=$("feed").scrollHeight;
 }
-function render(s) {
-  table = s; get('error').textContent = '';
-  get('hand').textContent = 'Hand ' + s.number;
-  get('street').textContent = s.street; get('pot').textContent = 'Pot · ' + s.pot;
-  for (const [index, label, stack, name] of [[0,'you-label','your-stack','You'],[1,'ai-label','ai-stack','BluffLab AI']]) {
-    get(label).textContent = name + (s.button === index ? ' · Button' : '');
-    get(stack).textContent = s.stacks[index] + ' chips';
+function clearLog() {$("log").replaceChildren();delete $("log").dataset.street;}
+function activateSeat(p) {for (const i of [0,1]) $("seat"+i).classList.toggle("turn",p===i);}
+function identify(s) {
+  $("hand").textContent="Hand "+String(s.number).padStart(2,"0");
+  for (const i of [0,1]) $("dealer"+i).hidden=s.button!==i;
+}
+function resetVisuals() {
+  for (const id of ["hole0","hole1","board"]) {
+    $(id).classList.remove("mucked");
+    for (const slot of $(id).children) {slot.classList.remove("winning");setCard(slot,null);}
   }
-  cards('human-cards',s.human,2); cards('board',s.board,5);
-  cards('ai-cards',s.showdown ? s.ai : [],2,true);
-  const log = get('history'); log.replaceChildren(); let street = '';
-  for (const [phase,seat,line] of s.events) {
-    if (street !== phase) { log.append(elem('li',phase,'street')); street = phase; }
-    log.append(elem('li',(seat === null ? '' : seat === 0 ? 'You · ' : 'AI · ') + line));
+  for (const i of [0,1]) $("seat"+i).classList.remove("winner");
+  $("pot-label").textContent="Pot";$("effects").replaceChildren();$("best").hidden=true;
+  $("review-tab").disabled=true;$("reviews").replaceChildren();tab(false);clearLog();activateSeat(null);
+}
+async function dealPocket(s) {
+  const order=[1-s.button,s.button,1-s.button,s.button];
+  await Promise.all(order.map(async (p,i) => {
+    await delay(i*83);
+    await dealCard(slotAt("hole"+p,Math.floor(i/2)));
+  }));
+  await Promise.all(s.human.map((v,i) => flipCard(slotAt("hole0",i),v)));
+}
+async function playFrame(f, start) {
+  steps(f.street);
+  if (f.kind === "board") {
+    setStatus("Dealing the "+f.street.toLowerCase()+"…");activateSeat(null);
+    const fresh=f.board.map((v,i)=>({v,i})).filter(c=>slotAt("board",c.i).dataset.value!==c.v);
+    await Promise.all(fresh.map(async ({v,i},j) => {
+      await delay(56*j);const slot=slotAt("board",i);await dealCard(slot);await flipCard(slot,v);
+    }));
+    await delay(145);
+  } else {
+    activateSeat(f.seat);setStatus((f.seat===0?"You · ":"AI · ")+f.text);
+    if (f.kind==="chips") await flyChips($("seat"+f.seat),$("pot"));
+    else if (f.kind==="refund") await flyChips($("pot"),$("seat"+f.seat));
+    else if (f.kind==="fold") {
+      const pocket=$("hole"+f.seat);
+      await Promise.all(Array.from(pocket.children,(slot,i) => animate(slot.firstChild,[
+        {transform:"translate(0,0) rotate(0deg)",opacity:1},
+        {transform:"translate("+((i===0?1:-1)*7)+"px,"+(f.seat===0?-7:7)+"px) rotate("+(i===0?7:-7)+"deg)",opacity:.42}
+      ],190)));
+      pocket.classList.add("mucked");
+    } else await delay(175);
   }
-  log.scrollTop = log.scrollHeight;
-  const panel = get('actions'); panel.replaceChildren();
-  const review = get('review'); review.hidden = !s.done; review.open = false;
+  for (const i of [0,1]) stack(i,start[i]-f.paid[i]);
+  $("pot-num").textContent=f.pot;addLog(f);
+}
+function reviewContent(s) {
+  const box=$("reviews");box.replaceChildren();
+  box.append(el("b","","AI cards · "+s.ai.join(" ")));
+  for (const d of s.review) {
+    const r=el("div","review-entry");r.append(el("b","",d.street+" · "+d.action),
+      el("small","",d.feature+(d.seen?"":" · unseen state")));
+    for (const [a,p] of d.mix) {const line=el("div","prob");line.append(el("span","",a),el("span","",(100*p).toFixed(1)+"%"));r.append(line);}
+    box.append(r);
+  }
+  if (!s.review.length) box.append(el("p","","The AI had no betting decision."));
+}
+function highlight(s) {
+  for (const i of s.winners) {
+    $("seat"+i).classList.add("winner");
+    if (!s.showdown) continue;
+    const best=s.best[i].cards;
+    for (const root of [$("board"),$("hole"+i)]) for (const slot of root.children)
+      if (best.includes(slot.dataset.value)) slot.classList.add("winning");
+  }
+}
+async function showdown(s) {
+  activateSeat(null);
+  if (s.showdown) {
+    setStatus("Showdown");
+    await Promise.all(s.ai.map(async (v,i)=>{await delay(i*95);await flipCard(slotAt("hole1",i),v);}));
+  }
+  highlight(s);
+  await delay(145);
+  await Promise.all(s.winners.map(i=>flyChips($("pot"),$("seat"+i))));
+}
+function snap(s) {
+  resetVisuals();identify(s);steps(s.street);
+  for (let i=0;i<2;i++) {
+    setCard(slotAt("hole0",i),s.human[i]);setCard(slotAt("hole1",i),s.showdown?s.ai[i]:"back");
+  }
+  s.board.forEach((v,i)=>setCard(slotAt("board",i),v));
+  for (const f of timeline(s).list) {
+    addLog(f);if(f.kind==="fold")$("hole"+f.seat).classList.add("mucked");
+  }
+  if (s.done) highlight(s);
+}
+function button(root,label,cls,fn) {
+  const b=el("button",cls,label);b.type="button";b.onclick=fn;root.append(b);return b;
+}
+function controls(s) {
+  const root=$("controls");root.replaceChildren();$("best").hidden=true;
   if (s.done) {
-    get('status').textContent = s.winners.length === 2 ? 'Split pot' :
-      (s.net > 0 ? 'You won ' : 'You lost ') + Math.abs(s.net) + ' chips';
-    for (const [i,hand] of s.best.entries())
-      panel.append(elem('p',(i === 0 ? 'You' : 'AI') + ' · ' + hand.name + ' · ' + hand.cards.join(' '),'muted'));
-    const busted = s.stacks.includes(0);
-    action(panel,busted ? 'Start new match' : 'Deal next hand',() => move(busted ? 'restart' : 'next'),true);
-    const body = get('review-body'); body.replaceChildren();
-    body.append(elem('p','AI hole cards: ' + s.ai.join(' ') + '. Policy trained on ' + s.trained.toLocaleString() + ' self-play hands.'));
-    for (const d of s.review) {
-      const node = elem('div',undefined,'review-row');
-      node.append(elem('strong',d.street + ' · ' + d.action),elem('p',d.feature + (d.seen ? '' : ' · unseen state, uniform choices'),'muted'),
-        elem('p',d.mix.map(([a,p]) => a + ' ' + (p*100).toFixed(1) + '%').join(' / ')));
-      body.append(node);
+    activateSeat(null);
+    setStatus(s.winners.length===2?"Split pot":(s.net>0?"You won ":"AI won ")+Math.abs(s.net)+" chips",s.showdown?"Showdown":"Hand complete");
+    if (s.showdown) {
+      $("best").textContent=s.best.map((h,i)=>(i===0?"You":"AI")+" · "+h.name+" ("+h.cards.join(" ")+")").join("   /   ");
+      $("best").hidden=false;
     }
-    if (!s.review.length) body.append(elem('p','The AI had no betting decision in this hand.'));
-    return;
+    const busted=s.stacks.includes(0);
+    button(root,busted?"Start new match":"Deal next hand","move aggressive",()=>move(busted?"restart":"next"));
+    $("review-tab").disabled=false;reviewContent(s);return;
   }
-  get('status').textContent = s.call ? s.call + ' chips to call' : 'Your turn to act';
-  if (s.call) action(panel,'Fold',() => move('fold'));
-  action(panel,s.call ? 'Call ' + s.call : 'Check',() => move(s.call ? 'call' : 'check'),true);
-  if (s.max_to) {
-    const row = elem('div',undefined,'wager'), input = elem('input');
-    input.type = 'number'; input.step = '1'; input.min = s.min_to; input.max = s.max_to; input.value = s.min_to;
-    input.id = 'raise-amount'; const label = elem('label',s.high ? 'Raise to' : 'Bet');
-    label.htmlFor = input.id; row.append(label,input);
-    action(row,s.high ? 'Raise' : 'Bet chips',() => {
-      const amount = input.valueAsNumber;
-      if (!Number.isInteger(amount) || amount < s.min_to || amount > s.max_to) {
-        get('error').textContent = 'Choose a whole number from ' + s.min_to + ' to ' + s.max_to + '.'; return;
-      }
-      move('raise',amount);
-    });
-    if (s.max_to > s.min_to) action(row,'All-in',() => move('raise',s.max_to));
-    panel.append(row);
+  activateSeat(0);setStatus("Your move",s.call?s.call+" to call":"You can check");
+  const row=el("div","buttons");root.append(row);
+  if (s.call) button(row,"Fold","move",()=>move("fold"));
+  button(row,s.call?"Call "+s.call:"Check","move passive",()=>move(s.call?"call":"check"));
+  if (!s.max_to) return;
+  const verb=s.high?"Raise to":"Bet";
+  const edit=el("div","bet-edit option-row"),label=el("label","amount","Wager");
+  betInput=el("input");betInput.id="bet-size";betInput.type="number";betInput.min=s.min_to;betInput.max=s.max_to;
+  betInput.step=1;betInput.value=s.min_to;label.append(betInput);edit.append(label);root.append(edit);
+  const presets=[];
+  function sync() {
+    const n=betInput.valueAsNumber,ok=Number.isInteger(n)&&n>=s.min_to&&n<=s.max_to;
+    raiseButton.textContent=ok?verb+" "+n:verb;raiseButton.disabled=!ok||locked;
+    $("error").textContent=ok?"":"Choose a whole number from "+s.min_to+" to "+s.max_to+".";
+    for(const [b,size] of presets)b.classList.toggle("selected",n===size);
+  }
+  raiseButton=button(row,verb,"move aggressive",()=>move("raise",betInput.valueAsNumber));
+  for (const [name,amount] of [["Min",s.min_to],["½ pot",s.high+Math.round((s.pot+s.call)/2)],["Pot",s.high+s.pot+s.call],["All-in",s.max_to]]) {
+    const size=Math.min(s.max_to,Math.max(s.min_to,amount));
+    const b=button(edit,name,"preset",()=>{betInput.value=size;sync();});presets.push([b,size]);
+  }
+  betInput.oninput=sync;sync();
+}
+function lockControls() {
+  locked=true;activateSeat(null);$("review-tab").disabled=true;
+  for (const n of $("controls").querySelectorAll("button,input")) n.disabled=true;
+}
+function finish(s) {
+  table=s;locked=false;
+  for(const i of [0,1])stack(i,s.stacks[i]);
+  $("pot-num").textContent=s.pot;$("pot-label").textContent=s.done?"Final pot":"Pot";
+  controls(s);
+}
+async function present(s,mode) {
+  lockControls();
+  try {
+    if (mode==="sync" || !moving()) {snap(s);return;}
+    const full=mode==="deal";
+    const frames=timeline(s);
+    if (full) {
+      resetVisuals();identify(s);steps("Preflop");setStatus("Dealing…");
+      $("controls").replaceChildren();$("pot-num").textContent=0;
+      for(const i of [0,1])stack(i,frames.start[i]);
+      await dealPocket(s);
+    }
+    const startAt=full?0:table.events.length;
+    for (const f of frames.list.slice(startAt)) await playFrame(f,frames.start);
+    if(s.done) await showdown(s);
+  } catch(e) {snap(s);console.error(e);}
+  finally {finish(s);}
+}
+async function readTable() {
+  const r=await fetch("/state",{cache:"no-store"});if(!r.ok)throw Error("Cannot reach table");
+  return await r.json();
+}
+async function move(action,target) {
+  if (locked || !table) return;
+  lockControls();$("error").textContent="";
+  try {
+    const r=await fetch("/action",{method:"POST",headers:{"Content-Type":"application/json","X-Table":"TABLE_TOKEN"},
+      body:JSON.stringify({action,target,version:table.version})});
+    const s=await r.json();
+    if (!r.ok) {if(!s.state) throw Error("Table unavailable");await present(s.state,"sync");$("error").textContent=s.error;return;}
+    await present(s,action==="next"||action==="restart"?"deal":"update");
+  } catch {
+    try {await present(await readTable(),"sync");$("error").textContent="Connection recovered. Check the hand before acting again.";}
+    catch {setStatus("Connection lost");$("error").textContent="Restart the local server if needed, then refresh this page.";}
   }
 }
-fetch('/state').then(r => r.json()).then(render).catch(() => {
-  get('status').textContent = 'Start play_holdem.py and open its local address.';
+readTable().then(s=>present(s,s.version===0?"deal":"sync")).catch(()=>{
+  setStatus("Table unavailable");$("error").textContent="Run play_holdem.py and open the address it prints.";
 });
 </script></body></html>
