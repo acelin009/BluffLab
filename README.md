@@ -1,59 +1,84 @@
-# BluffLab · Heads-up Texas Hold’em
+# BluffLab ♠
 
-Play heads-up no-limit Texas Hold’em against a small, locally trained self-play agent. Each player starts with 100 chips. Blinds stay at 1 and 2. The small blind has the button, acts first preflop, and acts last after the flop.
+Play heads-up no-limit Texas Hold’em against an agent trained on **50,000 hands of self-play**. After the hand, open **AI review** to see the cards the agent held, which move it chose, and the probability it gave every alternative.
 
-## Run the table
+[Play locally](#play-locally) · [Inside one hand](#inside-one-hand) · [See benchmark results](#benchmark-results)
 
-Use Python 3.9 or later. All dependencies are in the Python standard library. Unzip the project, open PowerShell in the folder containing this README and run:
+![BluffLab table after a turn fold. The human holds five of diamonds and three of spades, wins 30 chips, and can inspect the hand history alongside the board.](docs/images/turn-pot.webp)
 
-```powershell
+<details>
+<summary>Watch an 11-second hand from preflop to showdown</summary>
+
+![A recorded hand of BluffLab. The board runs out queen, seven, seven, six, nine. Chips move with each bet, and the table highlights the human’s winning two pair.](docs/images/table-demo.gif)
+
+</details>
+
+## Play locally
+
+With **Python 3.9+** and Git installed, run:
+
+```bash
+git clone https://github.com/acelin009/BluffLab.git
+cd BluffLab
 python play_holdem.py
 ```
 
-The launcher opens a local browser tab. If it stays closed, open the address printed in the terminal. Use Ctrl+C to stop. To choose another port, run `python play_holdem.py --port 8766`. A running server hosts one local match. Refreshing the tab resumes that match, and restarting the server starts a fresh one.
+The game opens in your browser. Python’s standard library runs the server, the game engine, and the model. The trained policy ships with the repository, so you can play immediately. If the browser stays closed, open the local address printed in the terminal.
 
-## Build it in this order
+Each seat starts with 100 chips and the blinds are 1 and 2. Choose a preset or enter any legal whole-chip raise. The amount is your **total bet for the current street**. Stacks carry over between hands, the dealer button alternates, and the **Motion** control lets you skip the animations.
 
-1. Read **holdem.py**. Start with `Hand._deal_street` for the 3–1–1 board, `Hand.act` for betting and `rank_hand` for best-five comparisons. Follow a check-down from the small blind’s call to showdown.
-2. Run `python -m unittest -v`. The suite covers blind order, short stacks, all-in calls, minimum raises, fold settlements, board-only ties and seven-card hand ranking.
-3. Read **agent.py**. `Observation` contains the acting player's two cards and public information. `distribution` maps this view to action probabilities. The rival’s cards, the hidden deck and future board are unavailable to this function.
-4. Read **train_holdem.py**. Train a fresh model with the command below, then restart the table to load it. The trainer initializes its parameters from scratch.
-5. Read **play_holdem.py** and **table.html** to trace a human action from the interface through rule validation and the AI's response. In the browser, play a hand, then expand the decision review to inspect the learned probabilities.
+## Inside one hand
 
-## Try one hand
+The human opened **5♦ 3♠** to 4 chips and called the AI’s reraise to 8. On the **K♦ J♦ 10♠** flop, the AI checked, faced a 2-chip bet, and raised to **22**. Here is what the player saw before the flop and what the AI revealed afterward.
 
-On hand one you have the button and post one chip. Call one more chip to match the big blind. If the AI checks, three community cards appear. After the next completed betting round the fourth card appears, followed by the fifth after another completed round. The river has its own betting round. Folding settles the hand immediately. A called all-in deals the remaining streets automatically, with each street recorded in the history.
+![Two views from the same hand. The human starts with five of diamonds and three of spades. Facing a two-chip flop bet, the AI assigned 23.8% to calling, 24.1% to folding, 26.6% to raising to 12, and 25.5% to raising to 22.](docs/images/hand-review.webp)
 
-The table accepts check, call, fold, arbitrary legal whole-chip bets and raises, and all-ins. Type the **total commitment for this street** when raising. A full raise must meet the prior full raise increment. A short all-in is allowed. Uncalled excess returns to its owner. At showdown, the best five cards out of seven determine the result, including the possibility of playing the board and splitting the pot. Chip stacks carry over, the button alternates, and a new match becomes available when a player busts. In learning mode, the decision review can also reveal a folded AI hand once play has ended.
+The smaller raise had the highest probability at **26.6%**. The bigger raise still happened because the agent *samples* its strategy on every decision. When the **K♣** paired the board on the turn, the AI checked and folded to another 2-chip bet. The uncalled bet came back and the human won **30 chips net**.
 
-## How the agent learns
+## What the agent learned
 
-The bundled policy was trained on 50,000 simulated Hold’em hands with seed 7. Both seats sample from one shared tabular policy. At the end of each hand, a policy-gradient update (REINFORCE) uses the change in each player's chip stack, scaled by 50, and subtracts a running average return for that abstract state. Training mixes even and unequal starting stacks.
+Both seats share a **tabular REINFORCE** policy. Each decision uses the acting player’s cards and public information. The agent groups situations by street, position, hand strength, draw potential, price to call, stack depth, and legal actions. After each hand, it adjusts the action weights using the chip return relative to a running average for that state.
 
-The state groups similar decisions by street, position, coarse hand strength, draw potential, price to call, effective stack relative to the pot, and available actions. The agent chooses among fold, check/call, and approximately half-pot or pot-sized bets/raises, capped by stack sizes and legal minimums. The human can use the full legal sizing range. Unseen states receive a uniform distribution. The policy samples its learned distribution at play time. The review displays this distribution, which is different from the probability of winning the hand.
+The shipped model has **808 observed decision states** in a **94 KiB JSON file**. During play it converts each state’s weights to probabilities with softmax. It can fold, check or call, or choose an approximately half-pot or pot-sized bet or raise. An unseen state starts with equal probabilities across the available choices.
 
-This is a small experimental model. The state discards details such as the full betting history and exact opponent range. Benchmark wins against simple opponents do not establish equilibrium play or skill against expert opponents. The Kuhn poker exploitability numbers belong to the earlier three-card project.
+![Opening action probabilities for seven starting hands at a 1/2 table. With ace-king offsuit the agent raises to six 88.3% of the time. With five-three offsuit it folds 98.9% of the time.](docs/images/opening-policy.png)
 
-```powershell
-python train_holdem.py --hands 50000 --seed 7
+Had the AI been dealt the human’s **5♦ 3♠** on the button above, it would have folded **98.9%** of the time. The chart also shows where the model loses detail. **7♠ 6♠** and **9♠ 2♠** receive the same opening strategy because both map to the *suited* category. The preflop features omit the gap between the two ranks.
+
+## Benchmark results
+
+Each opponent faced the saved model across **3,000 paired deals**. The evaluator played each shuffle twice with the agents’ seats reversed, giving each agent both sides of the cards. Scores are the model’s net **big blinds won per 100 hands** (bb/100).
+
+| Opponent | Hands | Model bb/100 | Approx. 95% interval |
+| --- | ---: | ---: | ---: |
+| Always checks or calls | 6,000 | **+53.5** | +18.9 to +88.1 |
+| Samples uniformly from the model’s legal action menu | 6,000 | **+182.1** | +137.9 to +226.4 |
+
+The intervals use paired-deal averages for this training checkpoint. They measure sampling uncertainty against these two simple opponents. Performance against skilled players and sensitivity to the training seed are open questions.
+
+### Reproduce the results
+
+```bash
+python -m unittest -v
 python evaluate_holdem.py --pairs 3000 --seed 91
 ```
 
-The first command replaces the local model file. Use `--out my_policy.json` to keep a separate experiment. The browser and evaluator load `holdem_policy.json` by default.
+The nine tests cover action order, minimum raises, short all-ins, uncalled-chip refunds, and split pots. They also check chip conservation in **1,500** randomly played hands and compare **2,000** seven-card rankings with an independent evaluator that tries all 21 five-card combinations.
 
-## Measured results
+To train a second copy of the model from scratch:
 
-The evaluation starts each hand with stacks of 100 chips. Each shuffled deal is played twice with the model’s seat reversed. Training uses a separate seed. A positive score in big blinds per 100 hands means the model won chips on average. Intervals use paired-deal means with a normal approximation.
+```bash
+python train_holdem.py --hands 50000 --seed 7 --out my_policy.json
+```
 
-| Opponent | Hands | bb/100 | Approximate 95% interval |
-| --- | ---: | ---: | ---: |
-| Always check or call | 6,000 | +53.5 | +18.9 to +88.1 |
-| Uniform choice among the model’s legal action options | 6,000 | +182.1 | +137.9 to +226.4 |
+The game and evaluator load `holdem_policy.json` by default. Training with `--out my_policy.json` writes the experiment alongside the bundled checkpoint.
 
-The tests also compare 2,000 random seven-card results to a separate evaluator that enumerates all 21 five-card combinations, and check chip conservation in 1,500 randomly played hands.
+## Explore the implementation
 
-## Rules references
-
-- Texas Hold'em cards and showdown. [PokerStars rules](https://www.pokerstars.com/poker/games/texas-holdem/)
-- Heads-up blinds, position and action order. [Heads-up play](https://www.pokerstars.com/poker/learn/news/strategy-to-play-heads-up-poker/)
-- Minimum raises and all-in rules. [Poker Tournament Directors Association](https://www.pokertda.com/view-poker-tda-rules/)
+| If you want to understand… | Start here |
+| --- | --- |
+| How the engine settles a short all-in or a board-only tie | [holdem.py](holdem.py) · [test_holdem.py](test_holdem.py) |
+| How two private cards become a distribution over moves | [agent.py](agent.py) |
+| How self-play updates that distribution | [train_holdem.py](train_holdem.py) |
+| How the paired-deal benchmark works | [evaluate_holdem.py](evaluate_holdem.py) |
+| How a click becomes a bet, a card reveal, or a post-hand review | [play_holdem.py](play_holdem.py) · [table.html](table.html) |
