@@ -2,16 +2,9 @@
 
 Play heads-up no-limit Texas Hold’em against an agent trained on **50,000 hands of self-play**. After the hand, open **AI review** to see the cards the agent held, which move it chose, and the probability it gave every alternative.
 
-[Play locally](#play-locally) · [Inside one hand](#inside-one-hand) · [See benchmark results](#benchmark-results)
-
-![BluffLab table after a turn fold. The human holds five of diamonds and three of spades, wins 30 chips, and can inspect the hand history alongside the board.](docs/images/turn-pot.webp)
-
-<details>
-<summary>Watch an 11-second hand from preflop to showdown</summary>
-
 ![A recorded hand of BluffLab. The board runs out queen, seven, seven, six, nine. Chips move with each bet, and the table highlights the human’s winning two pair.](docs/images/table-demo.gif)
 
-</details>
+[Play locally](#play-locally) · [Inside one hand](#inside-one-hand) · [See benchmark results](#benchmark-results)
 
 ## Play locally
 
@@ -33,7 +26,7 @@ The human opened **5♦ 3♠** to 4 chips and called the AI’s reraise to 8. On
 
 ![Two views from the same hand. The human starts with five of diamonds and three of spades. Facing a two-chip flop bet, the AI assigned 23.8% to calling, 24.1% to folding, 26.6% to raising to 12, and 25.5% to raising to 22.](docs/images/hand-review.webp)
 
-The smaller raise had the highest probability at **26.6%**. The bigger raise still happened because the agent *samples* its strategy on every decision. When the **K♣** paired the board on the turn, the AI checked and folded to another 2-chip bet. The uncalled bet came back and the human won **30 chips net**.
+The smaller raise had the highest probability at **26.6%**. The bigger raise still happened because the agent *samples* its strategy on every decision. When the **K♣** paired the board on the turn, the AI checked and folded to another 2-chip bet. The uncalled bet came back and the human won **30 chips net**. [View the final table and betting history](docs/images/turn-pot.webp)
 
 ## What the agent learned
 
